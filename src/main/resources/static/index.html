@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Management &amp; Reservation System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand" onclick="navigateTo('screen-main')" style="cursor:pointer;">
+                <div class="brand-icon">P</div>
+                <div>
+                    <h1>Smart Parking Management</h1>
+                    <p id="header-hours-info" class="subtitle">Loading operating rules from MySQL...</p>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="btn-header" onclick="navigateTo('screen-main')">Home</button>
+                <button type="button" class="btn-header" onclick="openCustomerHome()">Customer</button>
+                <button type="button" class="btn-header" onclick="navigateTo('screen-gate-home')">Gate Operator</button>
+                <button type="button" class="btn-header" onclick="navigateTo('screen-admin-home')">Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <main class="container main-content">
+
+        <!-- =================================================================
+             1. MAIN TAB (Equal, Neutral Styling for Customer, Gate Operator, Admin)
+             ================================================================= -->
+        <section id="screen-main" class="screen">
+            <div class="center-box card main-menu-card">
+                <h2>Smart Parking Portal</h2>
+                <p class="muted">Four-Wheeler Parking &amp; Reservation System (Floors A &amp; B)</p>
+                <div class="vertical-menu">
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openCustomerHome()">
+                        Customer
+                    </button>
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="navigateTo('screen-gate-home')">
+                        Gate Operator
+                    </button>
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="navigateTo('screen-admin-home')">
+                        Admin
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             2. CUSTOMER TAB (Only Rules Banner + Customer Services)
+             ================================================================= -->
+        <section id="screen-customer-home" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-main')">&larr; Back to Main</button>
+            </div>
+
+            <!-- 1. Live Parking Rates & Rules Banner -->
+            <div class="card policy-banner">
+                <div class="policy-header">
+                    <h2>Live Parking Rates &amp; Rules</h2>
+                    <span id="today-rate-badge" class="badge badge-info">Loading rate...</span>
+                </div>
+                <div id="rules-summary-grid" class="rules-grid"></div>
+            </div>
+
+            <!-- 2. Customer Services (2 options initially; Cancel Ticket appears after booking) -->
+            <div class="center-box card customer-menu-card">
+                <h2>Customer Services</h2>
+                <p class="muted">Four-Wheeler Advance Reservation (Slots A101–A103 &amp; B101–B103)</p>
+                <div class="vertical-menu">
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openCustomerReservation()">
+                        Book Reservation
+                    </button>
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openCustomerViewTicket()">
+                        View Ticket
+                    </button>
+                    <button id="btn-customer-cancel" type="button" class="menu-big-btn menu-btn-equal hidden" onclick="openCustomerCancelTicket()">
+                        Cancel Ticket
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. BOOK RESERVATION TAB (Form Left + Pricing & Live Green/Red Slots Right)
+             ================================================================= -->
+        <section id="screen-customer-reservation" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openCustomerHome()">&larr; Back to Customer</button>
+                <span class="screen-title-pill">Book Reservation</span>
+            </div>
+
+            <div class="card">
+                <div class="split-grid">
+                    <!-- Left: Reservation Details Form -->
+                    <form id="advance-form" class="form-card" onsubmit="submitAdvanceBooking(event)">
+                        <h3>Same-Day Advance Reservation (4-Wheeler)</h3>
+                        <p class="muted">Select arrival time and duration, pick a green slot on the right, then confirm your ticket.</p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adv-name">Owner Name</label>
+                                <input id="adv-name" type="text" required placeholder="e.g. Priya Patil">
+                            </div>
+                            <div class="form-group">
+                                <label for="adv-mobile">Mobile (10 digits)</label>
+                                <input id="adv-mobile" type="tel" pattern="[0-9]{10}" required placeholder="9876543210">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adv-model">Car Model</label>
+                                <input id="adv-model" type="text" required placeholder="e.g. Hyundai Creta">
+                            </div>
+                            <div class="form-group">
+                                <label for="adv-number">Car Number</label>
+                                <input id="adv-number" type="text" required placeholder="MH14XY9988">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adv-time">Today's Arrival Time (30-Min Slots)</label>
+                                <select id="adv-time" required onchange="refreshAdvancePreview()"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adv-hours">Duration (Min 1 Hour)</label>
+                                <select id="adv-hours" required onchange="refreshAdvancePreview()">
+                                    <option value="1">1 Hour</option>
+                                    <option value="2" selected>2 Hours</option>
+                                    <option value="3">3 Hours</option>
+                                    <option value="4">4 Hours</option>
+                                    <option value="5">5 Hours</option>
+                                    <option value="6">6 Hours</option>
+                                    <option value="8">8 Hours</option>
+                                    <option value="10">10 Hours</option>
+                                    <option value="12">12 Hours</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="selected-slot-banner">
+                            <span>Selected Slot:</span>
+                            <strong id="selected-slot-display">None selected (click a green slot on the right)</strong>
+                            <input id="adv-selected-slot" type="hidden" value="">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:12px;">
+                            Confirm the Ticket
+                        </button>
+                    </form>
+
+                    <!-- Right: Price Breakdown + Live Block-Wise Slot Grid (Green / Red) -->
+                    <div class="estimate-panel">
+                        <h3>Pre-Booking Price Breakdown</h3>
+                        <div id="advance-price-content">Select time &amp; duration to view exact charges.</div>
+
+                        <div class="reservation-slots-section">
+                            <div class="slots-header-inline">
+                                <h4>Select Available Slot</h4>
+                                <div class="legend-compact">
+                                    <span class="legend-item"><i class="dot dot-available"></i>Available</span>
+                                    <span class="legend-item"><i class="dot dot-occupied"></i>Booked</span>
+                                </div>
+                            </div>
+                            <p id="adv-slot-availability-hint" class="muted" style="margin-bottom:10px;"></p>
+                            <div id="reservable-blocks-container" class="reservable-floors-wrap"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. DISPLAY RESERVATION TICKET (Simple Orange-Outlined Reservation Ticket)
+             ================================================================= -->
+        <section id="screen-reservation-ticket" class="screen hidden">
+            <div class="nav-bar-row">
+                <span class="screen-title-pill ticket-pill-orange">Reservation Ticket</span>
+            </div>
+
+            <div class="card ticket-display-card ticket-orange-card">
+                <div id="reservation-ticket-view"></div>
+
+                <div class="ticket-rules-box">
+                    <h4>Parking &amp; Exit Gate Rules</h4>
+                    <ul id="reservation-ticket-rules-list"></ul>
+                </div>
+
+                <div class="ticket-actions" style="margin-top:18px;">
+                    <button type="button" class="btn btn-orange" onclick="finishTicketAndGoCustomerHome()">Done</button>
+                    <button type="button" class="btn btn-secondary" onclick="openCustomerReservation()">Book Another Ticket</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. VIEW TICKET SCREEN (Customer View Ticket)
+             ================================================================= -->
+        <section id="screen-customer-view-ticket" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openCustomerHome()">&larr; Back to Customer</button>
+                <span class="screen-title-pill ticket-pill-orange">View Ticket</span>
+            </div>
+
+            <div class="card ticket-display-card">
+                <h3>View Your Reservation Ticket</h3>
+                <div class="quick-lookup-bar" style="margin:12px 0 16px;">
+                    <input id="view-ticket-code-input" type="text" placeholder="Enter Ticket ID (e.g. RES-...)">
+                    <button type="button" class="btn btn-primary" onclick="lookupTicketForView()">View Ticket</button>
+                </div>
+                <div id="view-ticket-result" class="hidden"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             6. CANCEL TICKET SCREEN (Customer Cancel Ticket)
+             ================================================================= -->
+        <section id="screen-customer-cancel" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openCustomerHome()">&larr; Back to Customer</button>
+                <span class="screen-title-pill">Cancel Ticket</span>
+            </div>
+
+            <div class="card ticket-display-card">
+                <h3>Cancel Reservation Ticket</h3>
+                <div id="cancel-policy-banner" class="policy-warning" style="margin-bottom:16px;">
+                    Free cancellation (100% refund) is available at least <strong>1 hour (60 minutes)</strong> before your scheduled arrival time. Cancelling within 1 hour of arrival forfeits the fee.
+                </div>
+
+                <div class="quick-lookup-bar">
+                    <input id="cancel-code-input" type="text" placeholder="Enter your Reservation Ticket ID (e.g. RES-...)">
+                    <button type="button" class="btn btn-primary" onclick="lookupTicketForCancel()">Find Ticket</button>
+                </div>
+
+                <div id="cancel-ticket-preview" class="ticket-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             7. GATE OPERATOR TAB (Entry Gate & Exit Gate)
+             ================================================================= -->
+        <section id="screen-gate-home" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-main')">&larr; Back to Main</button>
+            </div>
+
+            <div class="center-box card admin-menu-card">
+                <h2>Gate Operator</h2>
+                <p class="muted">Select gate operation</p>
+                <div class="vertical-menu">
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openGateEntry()">
+                        Entry Gate
+                    </button>
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openGateExit()">
+                        Exit Gate
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             7A. GATE OPERATOR: ENTRY GATE -> BLUE WALK-IN TICKET
+             ================================================================= -->
+        <section id="screen-gate-entry" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-gate-home')">&larr; Back to Gate Operator</button>
+                <span class="screen-title-pill ticket-pill-blue">Entry Gate (Walk-In)</span>
+            </div>
+
+            <div class="card">
+                <div class="split-grid">
+                    <form id="walkin-form" class="form-card" onsubmit="submitWalkIn(event)">
+                        <h3>Walk-In Vehicle Entry</h3>
+                        <p class="muted">System automatically assigns the nearest available walk-in slot (A104–A110, B104–B110).</p>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="wi-name">Owner Name</label>
+                                <input id="wi-name" type="text" required placeholder="e.g. Rahul Sharma">
+                            </div>
+                            <div class="form-group">
+                                <label for="wi-mobile">Mobile Number (10 digits)</label>
+                                <input id="wi-mobile" type="tel" pattern="[0-9]{10}" required placeholder="9876543210">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="wi-number">Vehicle Number</label>
+                                <input id="wi-number" type="text" required placeholder="MH12AB1234">
+                            </div>
+                            <div class="form-group">
+                                <label for="wi-model">Vehicle Model</label>
+                                <input id="wi-model" type="text" required placeholder="e.g. Honda City">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:8px;">
+                            Generate Ticket
+                        </button>
+                    </form>
+
+                    <div id="walkin-estimate-box" class="estimate-panel">
+                        <h3>Walk-In Pricing Info</h3>
+                        <div id="walkin-price-content">Loading estimate...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-walkin-ticket" class="screen hidden">
+            <div class="nav-bar-row">
+                <span class="screen-title-pill ticket-pill-blue">Walk-In Ticket</span>
+            </div>
+
+            <div class="card ticket-display-card ticket-blue-card">
+                <div id="walkin-ticket-view"></div>
+                <div class="ticket-rules-box-blue">
+                    <h4>Parking Pricing Rules</h4>
+                    <ul id="walkin-ticket-rules-list"></ul>
+                </div>
+                <div class="ticket-actions" style="margin-top:18px;">
+                    <button type="button" class="btn btn-primary" onclick="openGateEntry()">New Entry</button>
+                    <button type="button" class="btn btn-secondary" onclick="navigateTo('screen-gate-home')">Done (Gate Home)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             7B. GATE OPERATOR: EXIT GATE
+             ================================================================= -->
+        <section id="screen-gate-exit" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-gate-home')">&larr; Back to Gate Operator</button>
+                <span class="screen-title-pill">Exit Gate</span>
+            </div>
+
+            <div class="card">
+                <div class="split-grid">
+                    <div class="form-card">
+                        <h3>Vehicle Exit Lookup</h3>
+                        <p class="muted" style="margin-bottom:12px;">Enter Vehicle Number or Ticket-ID and click Find to view arrival time, duration, and fare.</p>
+
+                        <div class="form-group">
+                            <label for="exit-vehicle-input">Vehicle Number or Ticket-ID:</label>
+                            <div class="quick-lookup-bar">
+                                <input id="exit-vehicle-input" type="text" placeholder="e.g. MH12AB1234 or WLK-...">
+                                <button type="button" class="btn btn-primary" onclick="searchForExitPreview()">Find</button>
+                            </div>
+                        </div>
+
+                        <div class="exit-status-row">
+                            <span>Status:</span>
+                            <span id="exit-found-badge" class="badge badge-maintenance">Waiting</span>
+                        </div>
+                    </div>
+
+                    <div class="estimate-panel">
+                        <h3>Show Details of the Fare</h3>
+                        <div id="exit-fare-details">
+                            <p class="muted">Find a parked vehicle on the left to calculate parking duration and total fare.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             8. ADMIN TAB (Current Booking and Gate, Vehicle Search, End-To-End Report)
+             ================================================================= -->
+        <section id="screen-admin-home" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-main')">&larr; Back to Main</button>
+            </div>
+
+            <div class="center-box card admin-menu-card">
+                <h2>Admin Panel</h2>
+                <p class="muted">Select an operation</p>
+                <div class="vertical-menu">
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openAdminCurrentBooking()">
+                        Current Booking and Gate
+                    </button>
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="navigateTo('screen-admin-search')">
+                        Vehicle Search
+                    </button>
+                    <button type="button" class="menu-big-btn menu-btn-equal" onclick="openAdminReport()">
+                        End-To-End Report
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             8. ADMIN OPTION 1: CURRENT BOOKING AND GATE
+             ================================================================= -->
+        <section id="screen-admin-bookings" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-admin-home')">&larr; Back to Admin Menu</button>
+                <span class="screen-title-pill">Current Booking and Gate</span>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card"><span class="kpi-label">Total Slots</span><strong id="kpi-total" class="kpi-value">0</strong></div>
+                <div class="kpi-card kpi-green"><span class="kpi-label">Available</span><strong id="kpi-available" class="kpi-value">0</strong></div>
+                <div class="kpi-card kpi-amber"><span class="kpi-label">Reserved</span><strong id="kpi-reserved" class="kpi-value">0</strong></div>
+                <div class="kpi-card kpi-red"><span class="kpi-label">Occupied</span><strong id="kpi-occupied" class="kpi-value">0</strong></div>
+            </div>
+
+            <div class="card">
+                <div id="admin-tab-bookings" class="tab-panel">
+                    <div class="table-header-row">
+                        <div class="filter-inline">
+                            <label for="admin-status-filter">Filter Status:</label>
+                            <select id="admin-status-filter" onchange="loadAdminBookings()">
+                                <option value="ALL">All Bookings</option>
+                                <option value="RESERVED">RESERVED</option>
+                                <option value="CHECKED_IN">CHECKED_IN</option>
+                                <option value="COMPLETED">COMPLETED</option>
+                                <option value="CANCELLED">CANCELLED</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="refreshAll()">Refresh Data</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Slot</th>
+                                    <th>Type</th>
+                                    <th>Owner / Mobile</th>
+                                    <th>Vehicle</th>
+                                    <th>Scheduled / Entry</th>
+                                    <th>Status</th>
+                                    <th>Fee</th>
+                                    <th>Gate Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bookings-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             9. ADMIN OPTION 2: VEHICLE SEARCH -> SHOW VEHICLE
+             ================================================================= -->
+        <section id="screen-admin-search" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-admin-home')">&larr; Back to Admin Menu</button>
+                <span class="screen-title-pill">Vehicle Search</span>
+            </div>
+
+            <div class="center-box card">
+                <h3>Find Parked or Reserved Vehicle</h3>
+                <p class="muted" style="margin-bottom:14px;">Enter vehicle number (or Ticket ID) to locate its exact Floor and Slot.</p>
+                <form onsubmit="submitVehicleSearch(event)">
+                    <div class="form-group">
+                        <label for="search-vehicle-input">Vehicle Number:</label>
+                        <input id="search-vehicle-input" type="text" required placeholder="e.g. MH12AB1234">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Search Vehicle</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="screen-admin-search-result" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-admin-search')">&larr; Search Another</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-admin-home')">Admin Menu</button>
+                <span class="screen-title-pill">Show Vehicle</span>
+            </div>
+
+            <div class="center-box card">
+                <h3>Vehicle Location &amp; Ticket Details</h3>
+                <div id="vehicle-search-result-box" class="details-panel"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             11. ADMIN OPTION 3: END-TO-END REPORT
+             ================================================================= -->
+        <section id="screen-admin-report" class="screen hidden">
+            <div class="nav-bar-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigateTo('screen-admin-home')">&larr; Back to Admin Menu</button>
+                <span class="screen-title-pill">End-To-End Report</span>
+            </div>
+
+            <div class="card">
+                <div class="report-toolbar">
+                    <div class="filter-inline">
+                        <label for="report-date-input">Report Date:</label>
+                        <input id="report-date-input" type="date">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="loadDailyReport()">Generate End-Day Report (.txt)</button>
+                    <button type="button" class="btn btn-success" onclick="downloadDailyReport()">Download Notepad File (.txt)</button>
+                </div>
+                <p id="report-meta-info" class="muted" style="margin-bottom:10px;"></p>
+                <pre id="report-preview" class="report-preview">Click "Generate End-Day Report (.txt)" to load today's revenue report from MySQL.</pre>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================
+         FLOATING AI PARKING ASSISTANT CHAT WIDGET
+         ================================================================= -->
+    <button id="chat-fab" type="button" class="chat-fab" onclick="toggleParkingChat()" aria-label="Open Parking Assistant">
+        &#x1F4AC; Parking Assistant
+    </button>
+
+    <div id="chat-popup" class="chat-popup hidden" role="dialog" aria-label="Parking Assistant Chat">
+        <div class="chat-popup-header">
+            <div>
+                <strong>Parking Assistant</strong>
+                <small class="chat-subtitle">Live MySQL + Gemini AI</small>
+            </div>
+            <button type="button" class="chat-close-btn" onclick="toggleParkingChat()" aria-label="Close Chat">&times;</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+            <div class="chat-msg chat-msg-bot">
+                Hi! Ask me about live available slots, parking rates, or advance booking rules.
+            </div>
+        </div>
+
+        <div class="chat-chips">
+            <button type="button" class="chat-chip" onclick="sendQuickChat('Available slots right now?')">Available slots right now?</button>
+            <button type="button" class="chat-chip" onclick="sendQuickChat('What are the parking rates?')">What are the parking rates?</button>
+            <button type="button" class="chat-chip" onclick="sendQuickChat('Explain advance booking rules')">Explain advance booking rules</button>
+        </div>
+
+        <form class="chat-input-row" onsubmit="submitParkingChat(event)">
+            <input id="chat-input" type="text" placeholder="Ask about slots, rates, rules..." autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

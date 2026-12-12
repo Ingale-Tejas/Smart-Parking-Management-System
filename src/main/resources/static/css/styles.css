@@ -1,0 +1,1051 @@
+/* =====================================================================
+   SMART PARKING MANAGEMENT SYSTEM - CLEAN MODERN UI STYLES
+   ===================================================================== */
+
+:root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --gray: #64748b;
+    --radius: 12px;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 18px;
+}
+
+/* Top Navigation Bar */
+.topbar {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    padding: 14px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+}
+
+.topbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #3b82f6;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.brand h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.topbar-actions {
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.btn-header {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-header:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+/* Main Content & Cards */
+.main-content {
+    padding: 24px 18px 50px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+/* Centered Figma-Style Navigation Cards */
+.center-box {
+    max-width: 560px;
+    margin: 24px auto;
+    padding: 28px;
+}
+
+.main-menu-card,
+.customer-menu-card,
+.admin-menu-card {
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+
+.vertical-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.menu-big-btn {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+/* Equal, clean neutral styling for Main, Customer & Admin menu buttons */
+.menu-btn-equal {
+    background: #f8fafc;
+    color: var(--text);
+}
+
+.menu-btn-equal:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* Screen Top Back Bar */
+.nav-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.screen-title-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+/* Policy Banner */
+.policy-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+}
+
+.rule-pill {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.rule-pill small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.rule-pill strong {
+    font-size: 0.96rem;
+    color: var(--text);
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-info { background: #dbeafe; color: #1d4ed8; }
+.badge-peak { background: #fef3c7; color: #b45309; }
+.badge-available { background: #dcfce7; color: #15803d; }
+.badge-reserved { background: #fef3c7; color: #b45309; }
+.badge-occupied { background: #fee2e2; color: #b91c1c; }
+.badge-maintenance { background: #e2e8f0; color: #475569; }
+.badge-completed { background: #dbeafe; color: #1d4ed8; }
+
+/* Admin Booking Status Colors: Completed=Green, Cancelled=Red, Reserved=Orange, Checked-In=Yellow */
+.badge-status-completed { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+.badge-status-cancelled { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.badge-status-reserved  { background: #ffedd5; color: #c2410c; border: 1px solid #fdba74; }
+.badge-status-checkedin { background: #fef9c3; color: #a16207; border: 1px solid #fde047; }
+
+/* Slot Map */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-available { background: var(--success); }
+.dot-reserved { background: var(--warning); }
+.dot-occupied { background: var(--danger); }
+.dot-maintenance { background: var(--gray); }
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.pill {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.slot-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+}
+
+.slot-tile {
+    border-radius: 10px;
+    padding: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.15s;
+}
+
+.slot-tile:hover {
+    transform: translateY(-2px);
+}
+
+.slot-tile.status-AVAILABLE { background: #ecfdf5; border-color: #86efac; }
+.slot-tile.status-RESERVED { background: #fffbeb; border-color: #fcd34d; }
+.slot-tile.status-OCCUPIED { background: #fef2f2; border-color: #fca5a5; }
+.slot-tile.status-MAINTENANCE { background: #f1f5f9; border-color: #cbd5e1; }
+
+.slot-code { font-weight: 800; font-size: 1rem; }
+.slot-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+.slot-tag {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.08);
+}
+
+.slot-detail-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+/* Sub Tabs */
+.sub-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.sub-tab {
+    border: none;
+    background: #f1f5f9;
+    color: var(--text);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sub-tab.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* Forms & Grids */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 840px) {
+    .split-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-card h3,
+.estimate-panel h3 {
+    margin-bottom: 6px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="time"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    background: #fff;
+}
+
+.inline-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.inline-form input,
+.inline-form select {
+    width: auto;
+    min-width: 150px;
+}
+
+.inline-form input[type="checkbox"] {
+    min-width: auto;
+    width: auto;
+}
+
+.checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.btn:hover { opacity: 0.92; }
+.btn-lg { padding: 11px 20px; font-size: 0.98rem; }
+.btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-secondary { background: #e2e8f0; color: var(--text); }
+.btn-orange { background: #ea580c; color: #fff; }
+
+/* Reservation Selected Slot Banner & Live Green/Red Block Grid */
+.selected-slot-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+.reservation-slots-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.slots-header-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.legend-compact {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+}
+
+.reservable-floors-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.floor-block-group {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.floor-block-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.reservable-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.res-slot-block {
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    border: 2px solid transparent;
+    font-family: inherit;
+}
+
+.res-slot-block.available {
+    background: #ecfdf5;
+    border-color: #22c55e;
+    color: #166534;
+    cursor: pointer;
+}
+
+.res-slot-block.available:hover {
+    background: #dcfce7;
+}
+
+.res-slot-block.available.selected {
+    background: #16a34a;
+    border-color: #14532d;
+    color: #ffffff;
+}
+
+.res-slot-block.booked {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+    cursor: not-allowed;
+    opacity: 0.88;
+}
+
+.res-slot-code {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 800;
+}
+
+.res-slot-sub {
+    display: block;
+    font-size: 0.72rem;
+    margin-top: 2px;
+}
+
+/* Estimate, Ticket Display & Rules Boxes */
+.estimate-panel {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.price-highlight {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 8px 0;
+}
+
+.policy-warning {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 0.86rem;
+}
+
+.ticket-display-card {
+    max-width: 680px;
+    margin: 10px auto;
+}
+
+/* Simple, sweet orange-outlined theme for Reservation Tickets */
+.ticket-orange-card {
+    border: 2px solid #f97316;
+    background: #fffaf5;
+}
+
+.ticket-pill-orange {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+}
+
+.ticket-orange-box {
+    background: #ffffff;
+    border: 2px solid #fb923c;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.ticket-orange-box h3 {
+    color: #c2410c;
+    margin-bottom: 12px;
+}
+
+/* Simple, sweet blue-outlined theme for Walk-In Tickets */
+.ticket-blue-card {
+    border: 2px solid #2563eb;
+    background: #f8fbff;
+}
+
+.ticket-pill-blue {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+}
+
+.ticket-blue-box {
+    background: #ffffff;
+    border: 2px solid #3b82f6;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.ticket-blue-box h3 {
+    color: #1d4ed8;
+    margin-bottom: 12px;
+}
+
+.ticket-rules-box-blue {
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #1e3a8a;
+}
+
+.ticket-rules-box-blue h4 {
+    margin-bottom: 6px;
+}
+
+.ticket-rules-box-blue ul {
+    margin-left: 18px;
+    font-size: 0.88rem;
+}
+
+.ticket-summary-box {
+    background: #f8fafc;
+    border: 2px dashed #2563eb;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.ticket-summary-box h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.ticket-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.ticket-kv {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.ticket-kv small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.ticket-kv strong {
+    font-size: 0.95rem;
+}
+
+.ticket-rules-box {
+    background: #fff7ed;
+    border: 2px solid #fdba74;
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: #7c2d12;
+}
+
+.ticket-rules-box h4 {
+    margin-bottom: 6px;
+}
+
+.ticket-rules-box ul {
+    margin-left: 18px;
+    font-size: 0.88rem;
+}
+
+.details-panel {
+    margin-top: 12px;
+}
+
+.exit-status-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.ticket-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px dashed #3b82f6;
+}
+
+.ticket-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Quick Lookup Bar & Tables */
+.quick-lookup-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.quick-lookup-bar input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-inline select,
+.filter-inline input {
+    width: auto;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.data-table th {
+    background: #f8fafc;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.action-cell {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* KPI Grid */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--text);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+}
+
+.kpi-green { border-left-color: var(--success); }
+.kpi-amber { border-left-color: var(--warning); }
+.kpi-red { border-left-color: var(--danger); }
+.kpi-gray { border-left-color: var(--gray); }
+.kpi-blue { border-left-color: var(--primary); }
+
+.kpi-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+/* Report Preview */
+.report-toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.report-preview {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.86rem;
+    min-height: 220px;
+    white-space: pre-wrap;
+}
+
+/* Toast Notifications */
+.toast-container {
+    position: fixed;
+    top: 76px;
+    right: 18px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 380px;
+}
+
+.toast {
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.toast-success { background: #15803d; }
+.toast-error { background: #b91c1c; }
+.toast-info { background: #1d4ed8; }
+
+/* =====================================================================
+   FLOATING AI PARKING ASSISTANT CHAT WIDGET
+   ===================================================================== */
+.chat-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9998;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: #1e3a8a;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+    transition: transform 0.15s, background 0.15s;
+}
+
+.chat-fab:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.chat-popup {
+    position: fixed;
+    right: 22px;
+    bottom: 76px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 470px;
+    max-height: calc(100vh - 110px);
+    z-index: 9998;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-popup-header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #ffffff;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-subtitle {
+    display: block;
+    font-size: 0.74rem;
+    color: #cbd5e1;
+}
+
+.chat-close-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-msg {
+    max-width: 86%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.chat-msg-user {
+    align-self: flex-end;
+    background: #2563eb;
+    color: #ffffff;
+    border-bottom-right-radius: 3px;
+}
+
+.chat-msg-bot {
+    align-self: flex-start;
+    background: #ffffff;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 3px;
+}
+
+.chat-typing {
+    font-style: italic;
+    color: var(--muted);
+}
+
+.chat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+}
+
+.chat-chip {
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1e40af;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chat-chip:hover {
+    background: #dbeafe;
+}
+
+.chat-input-row {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+}
+
+.chat-input-row input {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+}
